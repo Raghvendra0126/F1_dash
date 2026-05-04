@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles */
+:root {
+  --f1-red: #E10600;
+  --f1-black: #0f0f13;
+  --f1-dark: #15151e;
+  --f1-card: #1a1a2e;
+  --gold: #FFD700;
+  --silver: #C0C0C0;
+  --bronze: #CD7F32;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--f1-black);
+  color: #e4e4e7;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--f1-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a3e;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--f1-red);
+}
+
+/* ═══════════════════════════════════════════
+   FULL-PAGE BACKGROUNDS
+   ═══════════════════════════════════════════ */
+
+.page-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: opacity 0.6s ease-in-out;
+}
+
+/* Dark overlay on the background image */
+.page-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 15, 19, 0.65) 0%,
+    rgba(15, 15, 19, 0.72) 30%,
+    rgba(15, 15, 19, 0.82) 60%,
+    rgba(15, 15, 19, 0.92) 100%
+  );
+  z-index: 1;
+}
+
+/* Grid pattern overlay */
+.page-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(225, 6, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(225, 6, 0, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  z-index: 2;
+}
+
+/* Per-page backgrounds */
+.page-bg-dashboard {
+  background-image: url('/images/dashboard-bg.jpg');
+}
+
+.page-bg-drivers {
+  background-image: url('/images/drivers-bg.webp');
+}
+
+.page-bg-constructors {
+  background-image: url('/images/constructor-bg.jpg');
+}
+
+.page-bg-calendar {
+  background-image: url('/images/calendar-bg.jpg');
+}
+
+/* Content wrapper sits above background */
+.page-content {
+  position: relative;
+  z-index: 3;
+}
+
+/* ═══════════════════════════════════════════
+   GLASSMORPHISM & COMPONENT STYLES
+   ═══════════════════════════════════════════ */
+
+@layer components {
+  .glass-card {
+    @apply bg-f1-card/80 backdrop-blur-xl border border-f1-border rounded-2xl;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+
+  .glass-card-hover:hover {
+    @apply bg-f1-cardHover border-f1-red/30;
+    box-shadow: 0 8px 32px rgba(225, 6, 0, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .gradient-border {
+    position: relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--f1-red), transparent);
+    border-radius: 999px 999px 0 0;
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      var(--f1-card) 0%,
+      #22223a 50%,
+      var(--f1-card) 100%
+    );
+    background-size: 400% 100%;
+    @apply animate-shimmer;
+  }
+
+  .position-gold {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 215, 0, 0.05));
+    border-color: rgba(255, 215, 0, 0.3);
+  }
+  .position-gold .pos-badge {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: #000;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+  }
+
+  .position-silver {
+    background: linear-gradient(135deg, rgba(192, 192, 192, 0.15), rgba(192, 192, 192, 0.05));
+    border-color: rgba(192, 192, 192, 0.3);
+  }
+  .position-silver .pos-badge {
+    background: linear-gradient(135deg, #C0C0C0, #A0A0A0);
+    color: #000;
+    box-shadow: 0 0 20px rgba(192, 192, 192, 0.4);
+  }
+
+  .position-bronze {
+    background: linear-gradient(135deg, rgba(205, 127, 50, 0.15), rgba(205, 127, 50, 0.05));
+    border-color: rgba(205, 127, 50, 0.3);
+  }
+  .position-bronze .pos-badge {
+    background: linear-gradient(135deg, #CD7F32, #A0612B);
+    color: #000;
+    box-shadow: 0 0 20px rgba(205, 127, 50, 0.4);
+  }
+
+  .team-accent-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    border-radius: 4px 0 0 4px;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-f1-muted transition-all duration-200;
+  }
+
+  .nav-link:hover {
+    @apply bg-f1-card text-f1-text;
+  }
+
+  .nav-link.active {
+    @apply bg-f1-red/10 text-f1-red font-semibold;
+  }
+}

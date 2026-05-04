@@ -1,0 +1,19 @@
+{
+  "name": "f1-dashboard-backend",
+  "version": "1.0.0",
+  "description": "F1 Dashboard Backend API with real-time updates",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node src/server.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.0",
+    "express": "^4.21.0",
+    "node-cache": "^5.1.2",
+    "node-cron": "^3.0.3",
+    "socket.io": "^4.7.0"
+  }
+}
